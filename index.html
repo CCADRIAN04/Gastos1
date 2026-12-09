@@ -217,8 +217,7 @@ $('clear').addEventListener('click',()=>{
 $('export').addEventListener('click',()=>{
   if(!state.items.length&&!(state.incomes||[]).length){showMessage('No hay movimientos para exportar.');return}
   const rows=[['Fecha y hora','Tipo','Descripción','Monto'],...state.items.map(item=>[item.datetime||item.date||'','Gasto',item.description,Number(item.amount).toFixed(2)]),...(state.incomes||[]).map(item=>[item.datetime||item.date||'','Dinero extra',item.description,Number(item.amount).toFixed(2)])];
-  const csv='﻿'+rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('
-');
+  const csv='\uFEFF'+rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;a.download='historial_gastos.csv';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);showMessage('Se preparó el archivo CSV del historial.');
@@ -226,3 +225,4 @@ $('export').addEventListener('click',()=>{
 load();render();
 })();
 </script></body></html>
+
